@@ -97,19 +97,19 @@ export class SkillsComponent implements AfterViewInit {
   ngAfterViewInit() {
     gsap.from('.skills-label', {
       scrollTrigger: { trigger: '.skills-section', start: 'top 90%', once: true },
-      y: 30, opacity: 1, duration: 0.6
+      y: 30, opacity: 0, duration: 0.6
     });
     gsap.from('.skills-title', {
       scrollTrigger: { trigger: '.skills-section', start: 'top 90%', once: true },
-      y: 50, opacity: 1, duration: 0.8, delay: 0.2, clearProps: 'transform'
+      y: 50, opacity: 0, duration: 0.8, delay: 0.2, clearProps: 'transform'
     });
     gsap.from('.skill-category', {
       scrollTrigger: { trigger: '.skills-grid', start: 'top 90%', once: true },
-      y: 60, opacity: 1, duration: 0.8, stagger: 0.2, ease: 'power3.out'
+      y: 60, opacity: 0, duration: 0.8, stagger: 0.2, ease: 'power3.out'
     });
     gsap.from('.tech-pill', {
       scrollTrigger: { trigger: '.tech-marquee', start: 'top 95%', once: true },
-      scale: 0, opacity: 1, duration: 0.4, stagger: 0.05, ease: 'back.out(2)'
+      scale: 0, opacity: 0, duration: 0.4, stagger: 0.05, ease: 'back.out(2)'
     });
   }
 }

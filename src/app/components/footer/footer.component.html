@@ -1,0 +1,51 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="footer-logo interactive" href="#hero" (click)="scrollTo($event, '#hero')">
+          <span class="logo-bracket">&lt;</span>
+          <span class="logo-text">SA</span>
+          <span class="logo-bracket">/&gt;</span>
+        </a>
+        <p class="footer-tagline">Building digital experiences<br>that make a difference.</p>
+      </div>
+
+      <div class="footer-nav">
+        <h4 class="footer-heading">Quick Links</h4>
+        <div class="footer-links">
+          @for (link of footerLinks; track link.label) {
+            <a class="footer-link interactive"
+               [href]="link.href"
+               (click)="scrollTo($event, link.href)">
+              {{ link.label }}
+            </a>
+          }
+        </div>
+      </div>
+
+      <div class="footer-social">
+        <h4 class="footer-heading">Connect</h4>
+        <div class="footer-social-links">
+          @for (social of socialLinks; track social.label) {
+            <a class="footer-social-link interactive" [href]="social.link" [title]="social.label" target="_blank" rel="noopener">
+              <i [class]="social.icon"></i>
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-bottom">
+      <span class="footer-copyright">
+        &copy; {{ currentYear }} Shahnwaz Ahmad. Crafted with
+        <i class="fas fa-heart heart-icon"></i> and lots of
+        <i class="fas fa-coffee coffee-icon"></i>
+      </span>
+      <span class="footer-built">
+        Built with Angular & GSAP
+      </span>
+    </div>
+  </div>
+</footer>

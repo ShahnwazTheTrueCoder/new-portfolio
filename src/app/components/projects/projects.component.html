@@ -1,0 +1,56 @@
+<section class="projects-section" id="projects">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label projects-label">// My Projects</span>
+      <h2 class="section-title projects-title">Featured Work &<br>Side Projects</h2>
+      <p class="section-subtitle">A collection of projects that showcase my passion for building exceptional digital experiences.</p>
+    </div>
+
+    <div class="project-filters">
+      @for (filter of filters; track filter.value) {
+        <button class="filter-btn interactive"
+                [class.active]="activeFilter === filter.value"
+                (click)="setFilter(filter.value)">
+          {{ filter.label }}
+        </button>
+      }
+    </div>
+
+    <div class="projects-grid">
+      @for (project of filteredProjects; track project.title) {
+        <div class="project-card" [class.featured]="project.featured">
+          <div class="card-header">
+            <div class="card-icon-wrapper" [style.background]="project.gradient">
+              <i [class]="project.icon"></i>
+            </div>
+            <div class="card-links">
+              <a class="card-link interactive" [href]="project.github" target="_blank" rel="noopener" title="View Code">
+                <i class="fab fa-github"></i>
+              </a>
+              @if (project.demo) {
+                <a class="card-link interactive" [href]="project.demo" target="_blank" rel="noopener" title="Live Demo">
+                  <i class="fas fa-external-link-alt"></i>
+                </a>
+              }
+            </div>
+          </div>
+
+          @if (project.featured) {
+            <span class="featured-badge">Featured</span>
+          }
+
+          <h3 class="card-title">{{ project.title }}</h3>
+          <p class="card-description">{{ project.description }}</p>
+
+          <div class="card-tags">
+            @for (tag of project.tags; track tag) {
+              <span class="tag">{{ tag }}</span>
+            }
+          </div>
+
+          <div class="card-glow" [style.background]="project.gradient"></div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

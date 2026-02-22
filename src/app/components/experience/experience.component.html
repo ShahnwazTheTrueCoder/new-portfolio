@@ -1,0 +1,73 @@
+<section class="experience-section" id="experience">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label exp-label">// Experience</span>
+      <h2 class="section-title exp-title">Where I've<br>Worked</h2>
+    </div>
+
+    <div class="experience-content">
+      <div class="timeline">
+        @for (exp of experiences; track i; let i = $index) {
+          <div class="timeline-item" [class.current]="exp.current">
+            <div class="timeline-marker">
+              <div class="marker-dot" [class.active]="exp.current">
+                <i [class]="exp.icon"></i>
+              </div>
+              @if (i < experiences.length - 1) {
+                <div class="marker-line"></div>
+              }
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-role">{{ exp.role }}</h3>
+                  <span class="timeline-company">{{ exp.company }}</span>
+                  @if (exp.location) {
+                    <span class="timeline-location"><i class="fas fa-map-marker-alt"></i> {{ exp.location }}</span>
+                  }
+                </div>
+                <span class="timeline-period">
+                  @if (exp.current) {
+                    <span class="current-badge">Current</span>
+                  }
+                  {{ exp.period }}
+                </span>
+              </div>
+              <ul class="timeline-highlights">
+                @for (highlight of exp.highlights; track highlight) {
+                  <li>{{ highlight }}</li>
+                }
+              </ul>
+              <div class="timeline-tags">
+                @for (tag of exp.tags; track tag) {
+                  <span class="exp-tag">{{ tag }}</span>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="education-section">
+        <h3 class="edu-heading">
+          <i class="fas fa-graduation-cap"></i>
+          Education
+        </h3>
+        <div class="education-grid">
+          @for (edu of education; track edu.degree) {
+            <div class="edu-card">
+              <div class="edu-icon">
+                <i [class]="edu.icon"></i>
+              </div>
+              <div class="edu-info">
+                <h4>{{ edu.degree }}</h4>
+                <span class="edu-school">{{ edu.school }}</span>
+                <span class="edu-period">{{ edu.period }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

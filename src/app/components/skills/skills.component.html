@@ -1,0 +1,47 @@
+<section class="skills-section" id="skills">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label skills-label">// My Skills</span>
+      <h2 class="section-title skills-title">Technologies I<br>Work With</h2>
+      <p class="section-subtitle">Constantly learning and adapting to the latest tech trends to deliver cutting-edge solutions.</p>
+    </div>
+
+    <div class="skills-grid">
+      @for (category of skillCategories; track category.title) {
+        <div class="skill-category">
+          <div class="category-header">
+            <div class="category-icon" [style.background]="getCategoryBgColor(category.color)">
+              <i [class]="category.icon" [style.color]="category.color"></i>
+            </div>
+            <h3 class="category-title">{{ category.title }}</h3>
+          </div>
+          <div class="skills-list">
+            @for (skill of category.skills; track skill.name) {
+              <div class="skill-item">
+                <div class="skill-info">
+                  <div class="skill-name">
+                    <i [class]="skill.icon"></i>
+                    <span>{{ skill.name }}</span>
+                  </div>
+                  <span class="skill-percent">{{ skill.level }}%</span>
+                </div>
+                <div class="skill-bar">
+                  <div class="skill-progress" [style.width.%]="skill.level" [style.background]="'linear-gradient(90deg, ' + category.color + ', ' + category.color + '88)'"></div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="tech-marquee">
+      <h3 class="marquee-title">Tech Stack</h3>
+      <div class="tech-pills">
+        @for (tech of techStack; track tech) {
+          <span class="tech-pill">{{ tech }}</span>
+        }
+      </div>
+    </div>
+  </div>
+</section>

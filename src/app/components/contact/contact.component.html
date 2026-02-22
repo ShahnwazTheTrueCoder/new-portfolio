@@ -1,0 +1,91 @@
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label contact-label">// Get In Touch</span>
+      <h2 class="section-title contact-title">Let's Work<br>Together</h2>
+      <p class="section-subtitle">Have a project in mind or want to chat? Feel free to reach out. I'm always open to new opportunities and collaborations.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info-card">
+        <h3 class="info-title">Contact Information</h3>
+        <p class="info-subtitle">Fill out the form and I'll get back to you within 24 hours.</p>
+
+        <div class="contact-items">
+          @for (item of contactInfo; track item.label) {
+            <a [href]="item.link || '#'" class="contact-item interactive">
+              <div class="item-icon">
+                <i [class]="item.icon"></i>
+              </div>
+              <div class="item-details">
+                <span class="item-label">{{ item.label }}</span>
+                <span class="item-value">{{ item.value }}</span>
+              </div>
+            </a>
+          }
+        </div>
+
+        <div class="social-section">
+          <span class="social-label">Find me on</span>
+          <div class="social-links">
+            @for (social of socialLinks; track social.label) {
+              <a class="social-link interactive" [href]="social.link" [title]="social.label" target="_blank" rel="noopener">
+                <i [class]="social.icon"></i>
+              </a>
+            }
+          </div>
+        </div>
+
+        <div class="info-decoration">
+          <div class="deco-circle circle-1"></div>
+          <div class="deco-circle circle-2"></div>
+        </div>
+      </div>
+
+      <div class="contact-form-card">
+        <form (ngSubmit)="onSubmit()">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" [(ngModel)]="formData.name" name="name" placeholder="John Doe" required>
+              <div class="input-line"></div>
+            </div>
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" [(ngModel)]="formData.email" name="email" placeholder="john@example.com" required>
+              <div class="input-line"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" [(ngModel)]="formData.subject" name="subject" placeholder="Project Inquiry" required>
+            <div class="input-line"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" [(ngModel)]="formData.message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+            <div class="input-line"></div>
+          </div>
+
+          <button type="submit" class="submit-btn interactive" [disabled]="isSubmitting">
+            @if (isSubmitting) {
+              <span class="btn-loader"></span>
+              <span>Sending...</span>
+            } @else if (isSubmitted) {
+              <i class="fas fa-check"></i>
+              <span>Message Sent!</span>
+            } @else if (submitError) {
+              <i class="fas fa-exclamation-triangle"></i>
+              <span>Failed — Try Again</span>
+            } @else {
+              <span>Send Message</span>
+              <i class="fas fa-paper-plane"></i>
+            }
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

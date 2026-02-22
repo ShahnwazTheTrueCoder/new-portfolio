@@ -1,0 +1,29 @@
+<nav class="navbar" [class.scrolled]="isScrolled">
+  <div class="nav-container">
+    <a class="nav-logo interactive" href="#hero" (click)="scrollTo($event, '#hero')">
+      <span class="logo-bracket">&lt;</span>
+      <span class="logo-text">SA</span>
+      <span class="logo-bracket">/&gt;</span>
+    </a>
+
+    <div class="nav-links" [class.active]="isMobileMenuOpen">
+      @for (link of navLinks; track link.label) {
+        <a class="nav-link interactive"
+           [href]="link.href"
+           (click)="scrollTo($event, link.href)">
+          {{ link.label }}
+        </a>
+      }
+      <a class="nav-cta interactive" href="#contact" (click)="scrollTo($event, '#contact')">
+        Let's Talk
+        <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+
+    <button class="mobile-toggle interactive" (click)="toggleMobileMenu()" [class.active]="isMobileMenuOpen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>

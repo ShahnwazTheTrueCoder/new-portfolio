@@ -1,0 +1,91 @@
+<section class="hero" id="hero">
+  <canvas class="hero-canvas" #heroCanvas></canvas>
+
+  <!-- Floating Shapes -->
+  <div class="floating-shape shape-1">
+    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+      <rect width="60" height="60" rx="12" fill="url(#grad1)" opacity="0.1"/>
+      <defs><linearGradient id="grad1" x1="0" y1="0" x2="60" y2="60"><stop stop-color="#6c63ff"/><stop offset="1" stop-color="#00d4ff"/></linearGradient></defs>
+    </svg>
+  </div>
+  <div class="floating-shape shape-2">
+    <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+      <circle cx="40" cy="40" r="40" fill="url(#grad2)" opacity="0.08"/>
+      <defs><linearGradient id="grad2" x1="0" y1="0" x2="80" y2="80"><stop stop-color="#ff6b9d"/><stop offset="1" stop-color="#ff8c42"/></linearGradient></defs>
+    </svg>
+  </div>
+  <div class="floating-shape shape-3">
+    <svg width="50" height="50" viewBox="0 0 50 50" fill="none">
+      <polygon points="25,2 48,38 2,38" fill="url(#grad3)" opacity="0.1"/>
+      <defs><linearGradient id="grad3" x1="0" y1="0" x2="50" y2="50"><stop stop-color="#00ff88"/><stop offset="1" stop-color="#00d4ff"/></linearGradient></defs>
+    </svg>
+  </div>
+
+  <!-- Glow orbs -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <div class="hero-content container">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Available for new opportunities
+    </div>
+
+    <h1 class="hero-title">
+      <div class="hero-title-line">
+        <span class="hero-greeting">Hi, I'm</span>
+      </div>
+      <div class="hero-title-line">
+        <span class="hero-name">Shahnwaz Ahmad</span>
+      </div>
+      <div class="hero-title-line">
+        <span class="hero-role">Full-Stack <span class="highlight">Developer</span></span>
+      </div>
+    </h1>
+
+    <p class="hero-description">
+      I craft elegant, high-performance web experiences with modern technologies.
+      Specializing in Angular, Node.js, NestJS, and modern web architecture with
+      <span class="text-accent">4+ years</span> of professional experience building impactful digital products.
+    </p>
+
+    <div class="hero-cta-group">
+      <a href="#projects" class="btn-primary interactive">
+        <span>View My Work</span>
+        <i class="fas fa-arrow-right"></i>
+      </a>
+      <a href="#contact" class="btn-outline interactive">
+        <span>Get In Touch</span>
+        <i class="fas fa-envelope"></i>
+      </a>
+      <a href="resume/Shahnwaz_Ahmad_Resume.pdf" download class="btn-resume interactive">
+        <span>Resume</span>
+        <i class="fas fa-download"></i>
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number">4+</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number">10+</span>
+        <span class="stat-label">Projects Completed</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number">5+</span>
+        <span class="stat-label">Happy Clients</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+    </div>
+    <span class="scroll-text">Scroll Down</span>
+  </div>
+</section>
